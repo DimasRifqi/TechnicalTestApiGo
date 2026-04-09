@@ -31,3 +31,39 @@ func DeleteTask(id int) {
 		}
 	}
 }
+
+
+//perbaikan
+func FixGetTaskByID(id int) *models.Task {
+	for i := range Tasks {
+		if Tasks[i].ID == id {
+			return &Tasks[i]
+		}
+	}
+	return nil
+}
+
+func getNextID() int {
+	maxID := 0
+	for _, t := range Tasks {
+		if t.ID > maxID {
+			maxID = t.ID
+		}
+	}
+	return maxID + 1
+}
+func FixAddTask(task models.Task) models.Task {
+	task.ID = getNextID()
+	Tasks = append(Tasks, task)
+	return task
+}
+
+func FixDeleteTask(id int) bool {
+	for i, t := range Tasks {
+		if t.ID == id {
+			Tasks = append(Tasks[:i], Tasks[i+1:]...)
+			return true
+		}
+	}
+	return false
+}

@@ -14,5 +14,10 @@ func main() {
 	app.Post("/tasks", handlers.CreateTask)
 	app.Delete("/tasks/:id", handlers.DeleteTask)
 
+	//perbaikan
+	app.Get("/FixTasks/:id", handlers.FixGetTasks)
+	app.Post("/FixTasks", handlers.FixCreateTask)
+	app.Delete("/FixTasks/:id", handlers.FixDeleteTask)
+
 	app.Listen(":3000")
 }
